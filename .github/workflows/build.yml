@@ -48,9 +48,19 @@ jobs:
             $ENGINE_SRC Tests/engine_test.cpp -o build/engine_test
           build/engine_test
 
+      - name: Build a real TB plugin (TB Fooger) to host on the inserts
+        run: |
+          git clone --depth 1 https://github.com/tonybuzzcock/TB-Fooger-Mountain-Lion.git build/fooger
+          (cd build/fooger && scripts/build_vst_mac.sh)
+          mkdir -p build/testvst
+          cp -R "build/fooger/build/TB Fooger Ring Mod.vst" build/testvst/
+          ls build/testvst
+
       - name: Open the app offscreen, drive the panel, render screenshots
         run: |
           rm -rf build/gui && mkdir -p build/gui
+          export TBDM_VST_PATH="$PWD/build/testvst"
+          export TBDM_EXPECT_PLUGIN=1
           perl -e 'alarm 300; exec @ARGV' "build/$APP_NAME.app/Contents/MacOS/TBDrumMachine" --selftest build/gui
 
       - name: Upload panel screenshots
