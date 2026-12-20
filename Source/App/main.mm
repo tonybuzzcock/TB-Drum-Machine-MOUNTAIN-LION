@@ -785,9 +785,9 @@ static void loadKits (AppCore* c)
     // mixer
     [self click: [view rectForTab: kPageMixer]];
     const float before = e.song().channels[0].level;
-    [self drag: NSMakePoint (kPanelFrame + 24.0 + 48.0, kPanelFrame + 582.0 - 124.0 * before) to: NSMakePoint (kPanelFrame + 24.0 + 48.0, kPanelFrame + 582.0 - 124.0 * before + 40.0)];
+    [self drag: NSMakePoint (kPanelFrame + 24.0 + 48.0, kPanelFrame + 582.0 - 110.0 * before) to: NSMakePoint (kPanelFrame + 24.0 + 48.0, kPanelFrame + 582.0 - 110.0 * before + 40.0)];
     [self check: e.song().channels[0].level < before - 0.2f what: "fader drag lowers the kick level"];
-    [self drag: NSMakePoint (kPanelFrame + 24.0 + 103.0 * 2 + 48.0, kPanelFrame + 238.0) to: NSMakePoint (kPanelFrame + 24.0 + 103.0 * 2 + 48.0, kPanelFrame + 238.0 - 50.0)];
+    [self drag: NSMakePoint (kPanelFrame + 24.0 + 103.0 * 2 + 48.0, kPanelFrame + 270.0) to: NSMakePoint (kPanelFrame + 24.0 + 103.0 * 2 + 48.0, kPanelFrame + 270.0 - 50.0)];
     [self check: e.song().channels[7].tune > 2.0f what: "tune knob drag (3rd strip: hi-hat)"];
     [self shot: "mixer"];
 
