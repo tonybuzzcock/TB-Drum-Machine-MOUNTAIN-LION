@@ -108,11 +108,11 @@ inline NSRect padFlamRect (int pad, int i)
 // Mixer page
 const CGFloat kMixPitch = 103.0, kMixCx = 48.0;   // eleven channel strips
 inline CGFloat mixX (int ch) { return 24.0 + padPos (ch) * kMixPitch; }
-const CGFloat kMixTuneY = 262.0, kMixDecayY = 336.0, kMixPanY = 410.0, kMixKnobR = 20.0;
-const CGFloat kFaderTop = 466.0, kFaderBot = 582.0;
+const CGFloat kMixTuneY = 270.0, kMixDecayY = 344.0, kMixPanY = 418.0, kMixKnobR = 20.0;
+const CGFloat kFaderTop = 472.0, kFaderBot = 582.0;
 inline NSRect faderRect (int ch) { return NSMakeRect (mixX (ch) + kMixCx - 16.0, kFaderTop - 10.0, 32.0, kFaderBot - kFaderTop + 20.0); }
 // two insert slots per channel, under its name; the sidecar's two sit in its strip
-inline NSRect insertRect (int ch, int slot) { return NSMakeRect (mixX (ch) + 3.0, 186.0 + slot * 21.0, 97.0, 19.0); }
+inline NSRect insertRect (int ch, int slot) { return NSMakeRect (mixX (ch) + 3.0, 183.0 + slot * 20.0, 97.0, 17.0); }
 inline NSRect sideInsertRect (int slot) { return NSMakeRect (14.0, 644.0 + slot * 22.0, 188.0, 19.0); }
 inline NSRect mixMuteRect (int ch) { return NSMakeRect (mixX (ch) + 3.0, 596.0, 43.0, 24.0); }
 inline NSRect mixSoloRect (int ch) { return NSMakeRect (mixX (ch) + 50.0, 596.0, 43.0, 24.0); }
