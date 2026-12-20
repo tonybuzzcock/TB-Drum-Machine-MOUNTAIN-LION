@@ -918,6 +918,19 @@ static void loadKits (AppCore* c)
             [view setPage: kPageMixer];
             [self renderFor: 0.05];
             [self shot: "sidecar_inserts"];
+            // right-click removes a plugin straight away (real right-click and Control-click)
+            {
+                NSRect r = [view rectForInsert: 7 slot: 1];
+                NSPoint w = [view convertPoint: NSMakePoint (NSMidX (r), NSMidY (r)) toView: nil];
+                NSEvent* rc = [NSEvent mouseEventWithType: NSRightMouseDown location: w modifierFlags: 0 timestamp: 0
+                                             windowNumber: [[view window] windowNumber] context: nil eventNumber: 0 clickCount: 1 pressure: 1.0f];
+                [view rightMouseDown: rc];
+                [self check: ! gCore->live[7][1] && ! e.song().inserts[7][1].plugin[0] && gCore->live[0][0]
+                       what: "right-click on HI-HAT insert 2 removes it (KICK's stays)"];
+                [self clickAt: NSMakePoint (NSMidX ([view rectForInsert: 0 slot: 0]), NSMidY ([view rectForInsert: 0 slot: 0])) flags: NSControlKeyMask];
+                [self check: ! gCore->live[0][0] && ! e.song().inserts[0][0].plugin[0] what: "Control-click on KICK insert 1 removes it"];
+                [self check: gCore->live[tbdm::kMasterInsert][0] != 0 what: "...and the sidecar's plugin is untouched"];
+            }
             [view setPage: kPageSteps];
         }
     }

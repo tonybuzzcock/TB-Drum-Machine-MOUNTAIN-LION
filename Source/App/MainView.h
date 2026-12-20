@@ -47,6 +47,7 @@ enum { kPagePads = 0, kPageSteps = 1, kPageMixer = 2, kPageSong = 3 };
 // inserts
 - (BOOL) loadInsert: (int) ch slot: (int) slot file: (const char*) file;
 - (void) toggleBypass: (int) ch slot: (int) slot;
+- (void) removeInsert: (int) ch slot: (int) slot;
 - (NSWindow*) openEditorFor: (int) ch slot: (int) slot;
 - (void) closeEditorFor: (int) ch slot: (int) slot;
 - (void) closeAllEditors;

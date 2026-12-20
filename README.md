@@ -112,7 +112,8 @@ INSERT 1 -> INSERT 2 -> EQ -> STEREO MASTER
   other instruments are left out), **None**, **Open Panel...**, **Bypass**, and
   **Rescan TB Plug-ins** (also in the Plug-ins menu).
 - **Double-click** a loaded slot to open the plugin's own TB panel in a window.
-  **Option-click** toggles bypass.
+  **Option-click** toggles bypass. **Right-click** (or Control-click) removes the
+  plugin straight away.
 - Slots show the plugin's name (tan), dimmed with BYP when bypassed, and in red with
   a "?" when a session names a plugin that isn't installed (its settings are kept).
 - Plugins with latency (oversampling) are compensated: every channel is held back to

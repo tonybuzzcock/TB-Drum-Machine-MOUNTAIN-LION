@@ -1372,6 +1372,8 @@ static const char* shortPluginName (const char* file, char* buf, size_t size)
 - (void) insertClick: (int) ch slot: (int) slot event: (NSEvent*) ev at: (NSPoint) viewPt
 {
     const bool loaded = core->live[ch][slot] != 0;
+    // Control-click (a one-button mouse's right-click) removes the plugin straight away
+    if ([ev modifierFlags] & NSControlKeyMask) { [self removeInsert: ch slot: slot]; return; }
     if (loaded && [ev clickCount] >= 2) { [self openEditorFor: ch slot: slot]; return; }
     if (loaded && ([ev modifierFlags] & NSAlternateKeyMask)) { [self toggleBypass: ch slot: slot]; return; }
     [self describeInsert: ch slot: slot];
@@ -1438,6 +1440,39 @@ static const char* shortPluginName (const char* file, char* buf, size_t size)
         const size_t i = (size_t) (code - 10);
         if (i < core->plugins->list().size()) [self loadInsert: ch slot: slot file: core->plugins->list()[i].file.c_str()];
     }
+}
+
+- (void) removeInsert: (int) ch slot: (int) slot
+{
+    if (! core->engine.song().inserts[ch][slot].plugin[0]) { [self describeInsert: ch slot: slot]; return; }
+    [self closeEditorFor: ch slot: slot];
+    appRemoveInsert (core, ch, slot);
+    char t[96];
+    std::snprintf (t, sizeof (t), "%s   INSERT %d   REMOVED", [self channelName: ch], slot + 1);
+    [self setReadout: t];
+    [self touched];
+}
+
+// Right-click on an insert slot removes its plugin
+- (void) rightMouseDown: (NSEvent*) ev
+{
+    if (! core) { [super rightMouseDown: ev]; return; }
+    if (nameField) [self finishNaming: YES];
+    [self syncOrder];
+    const NSPoint p = viewToFace ([self convertPoint: [ev locationInWindow] fromView: nil]);
+    if (p.x + F >= kSideX)
+    {
+        const NSPoint sp = viewToSide (NSMakePoint (p.x + F, p.y + F));
+        for (int k = 0; k < kNumInsertSlots; ++k)
+            if (inRect (sp, sideInsertRect (k))) { [self removeInsert: kMasterInsert slot: k]; return; }
+    }
+    else if (page == kPageMixer)
+    {
+        for (int ch = 0; ch < kNumPads; ++ch)
+            for (int k = 0; k < kNumInsertSlots; ++k)
+                if (inRect (p, insertRect (ch, k))) { [self removeInsert: ch slot: k]; return; }
+    }
+    [super rightMouseDown: ev];
 }
 
 - (BOOL) loadInsert: (int) ch slot: (int) slot file: (const char*) file
